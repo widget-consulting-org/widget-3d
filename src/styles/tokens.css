@@ -1,0 +1,14 @@
+:root {
+  --bg: #080c13;
+  --surface: #101a29;
+  --text: #e8ebef;
+  --text-2: #c5cbd4;
+  --muted: #929ba9;
+  --nav: #b4bbc6;
+  --clay: #e65f36;
+  --orange: #ff9a40;
+  --cyan: #43d9e8;
+  --line: rgba(146, 155, 169, 0.25);
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
