@@ -8,7 +8,7 @@ import { clamp } from '@/lib/math';
 import { registry } from '@/scene/registry';
 import { rig } from '@/store/rig';
 import { useUniverse } from '@/store/useUniverse';
-import { back, go, select } from './actions';
+import { back, go, select, startTour, stopTour } from './actions';
 
 const isCanvas = (t: EventTarget | null) => t instanceof HTMLCanvasElement;
 const inUI = (t: EventTarget | null) => t instanceof Element && !!t.closest('[data-ui]');
@@ -30,6 +30,7 @@ function setPtr(e: PointerEvent, root: HTMLElement) {
 export function useNavigation() {
   const onWheel = useCallback((e: WheelEvent) => {
     if (!rig.ready || inUI(e.target) || useUniverse.getState().sel) return;
+    stopTour(true);
     const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
     const now = performance.now();
     if (rig.reduce) {
@@ -73,6 +74,7 @@ export function useNavigation() {
     if (env === 2) rig.coreSpin += dx * 0.006;
     if (d.touch) {
       if (!sel && !rig.reduce) {
+        stopTour(true);
         rig.target = clamp(rig.target - dy * 0.003, 0, LAST_ENV);
         rig.lastInput = performance.now();
       }
@@ -125,7 +127,7 @@ export function useNavigation() {
       useUniverse.setState({ kbId: its[nk].id });
       e.preventDefault();
     } else if (k === 'Enter' && tag !== 'BUTTON' && tag !== 'A') {
-      if (env === 0) go(1);
+      if (env === 0) startTour();
       else if (kbId && !sel) select(kbId);
     }
   }, []);

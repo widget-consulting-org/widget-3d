@@ -2,7 +2,8 @@
 
 import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ENVIRONMENTS, CONTACT_ENV, SITE } from '@/content';
+import { CONTACT_ENV, ENVIRONMENTS, GUIDE, SITE } from '@/content';
+import { say } from '@/guide/speech';
 import { sound } from '@/lib/audio';
 import { validateContact, type ContactErrors } from '@/lib/contact-schema';
 import { useUniverse } from '@/store/useUniverse';
@@ -26,6 +27,7 @@ export function ContactPanel() {
     const v = validateContact(form);
     if (!v.ok) {
       sound.sfx('error');
+      say(GUIDE.formInvalid);
       setErrors(v.errors);
       setStatus({ kind: 'err', text: 'Not sent. Fix the fields above and try again.' });
       return;
@@ -46,6 +48,7 @@ export function ContactPanel() {
         setStatus({ kind: 'ok', text: 'Message sent. We will reply by email.' });
       } else {
         sound.sfx('error');
+        if (res.status === 503) say(GUIDE.formNotConnected);
         setStatus({ kind: 'err', text: body.error ?? `Not sent: the server answered ${res.status}. Try again or use the email link below.` });
       }
     } catch {

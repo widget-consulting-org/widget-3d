@@ -23,7 +23,7 @@ export function DetailPanel() {
               </div>
             ))}
           </dl>
-          <button className="u-ghost mono" onClick={back}>
+          <button className="u-ghost mono" onClick={() => back()}>
             <ArrowBack />
             BACK TO THE UNIVERSE
           </button>

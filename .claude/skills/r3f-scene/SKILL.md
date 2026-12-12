@@ -11,7 +11,10 @@ description: Conventions and performance rules for the widget-3d React Three Fib
 - CameraRig owns: camera transform, fog colour, env change detection, lazy `markBuilt`, hover raycast, HUD.
 - `rig.clock` is the scene time (frozen under reduced motion). Use it for every animation. Shaders reference the
   shared `TIME` / `CAM_POS` uniforms from `scene/uniforms.ts` (CameraRig writes them each frame):
-  `useMemo(() => ({ uTime: TIME, ... }), [])`.
+  `useMemo(() => ({ uTime: TIME, ... }), [])`, passed as `<shaderMaterial args={[{ uniforms, vertexShader, fragmentShader }]} />`.
+  Never use the `uniforms` prop: R3F copies each uniform object, which breaks the sharing and freezes animation.
+- GuideBot (W-01) is placed in camera space each frame from `cam.matrixWorld`; its hit sphere is registered with
+  `registry.setBotHit` and picked before the env objects. Tour timing lives in `rig.tour*`, ticked by CameraRig.
 - React Compiler lint rules are on: never mutate props or hook-returned values in `useFrame`. Mutate refs,
   `state.camera` / `state.scene`, module-level objects, or the store instead.
 

@@ -30,3 +30,29 @@ test('open sky end screen links back to contact', async ({ page }) => {
   await sky.getByRole('button', { name: 'START A PROJECT' }).click();
   await expect(page.getByRole('button', { name: 'SEND MESSAGE' })).toBeVisible({ timeout: 15_000 });
 });
+
+test('W-01 greets, and the guided tour can be started and stopped', async ({ page }) => {
+  await page.goto('/');
+  const bubble = page.getByRole('status').filter({ hasText: 'AI GUIDE' });
+  await expect(bubble).toContainText("I'm W-01", { timeout: 10_000 });
+  const tour = page.getByRole('button', { name: 'GUIDED TOUR' });
+  await tour.click();
+  await expect(page.getByRole('button', { name: 'STOP TOUR' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(bubble).toContainText('Follow me');
+  await page.getByRole('button', { name: 'STOP TOUR' }).click();
+  await expect(page.getByRole('button', { name: 'GUIDED TOUR' })).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('entering the universe starts the tour and presents the first object', async ({ page }) => {
+  // The tour flies to the zone, speaks its line, then presents objects: ~15 s by design, slower on software WebGL.
+  test.setTimeout(90_000);
+  await page.goto('/');
+  // the greeting proves the client (and the scene) is running before we click
+  await expect(page.getByRole('status').filter({ hasText: 'AI GUIDE' })).toContainText("I'm W-01", { timeout: 15_000 });
+  await page.getByRole('button', { name: 'ENTER THE UNIVERSE' }).click();
+  await expect(page.getByRole('button', { name: 'STOP TOUR' })).toBeVisible();
+  await expect(page.getByText('02 / ENGINEERING UNIVERSE')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('complementary', { name: 'Selected object' })).toContainText('Digital Product Engineering', {
+    timeout: 45_000,
+  });
+});

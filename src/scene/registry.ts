@@ -9,10 +9,13 @@ export interface Entry {
   /** World-space rest position (animation offsets are applied around it). */
   base: THREE.Vector3;
   r: number;
+  /** Display scale (the canvas enlarged objects: 1.15 for constructions, 1.3 otherwise). */
+  k: number;
 }
 
 const entries = new Map<string, Entry>();
 let picker: () => string | null = () => null;
+let botHit: THREE.Object3D | null = null;
 
 export const registry = {
   add(e: Entry) {
@@ -28,6 +31,13 @@ export const registry = {
     const out: THREE.Object3D[] = [];
     entries.forEach((e) => e.env === env && out.push(e.hit));
     return out;
+  },
+  /** The W-01 robot's hit sphere: picked before environment objects. */
+  setBotHit(o: THREE.Object3D | null) {
+    botHit = o;
+  },
+  get botHit() {
+    return botHit;
   },
   /** CameraRig installs the raycast picker; input handlers call it on click. */
   setPicker(fn: () => string | null) {

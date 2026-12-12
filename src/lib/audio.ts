@@ -3,7 +3,7 @@
  * and short UI tones. Nothing is loaded from the network.
  * The context starts on the first user gesture (browser autoplay rules).
  */
-type Sfx = 'hover' | 'select' | 'back' | 'env' | 'error' | 'sent';
+type Sfx = 'hover' | 'select' | 'back' | 'env' | 'error' | 'sent' | 'talk';
 
 class SoundEngine {
   private ac: AudioContext | null = null;
@@ -12,6 +12,11 @@ class SoundEngine {
   private windF: BiquadFilterNode | null = null;
   enabled = true;
   reduce = false;
+
+  /** True once a user gesture has started the audio context. */
+  get running() {
+    return !!this.ac && this.ac.state === 'running';
+  }
 
   unlock(): AudioContext | null {
     if (!this.enabled || typeof window === 'undefined') return null;
@@ -114,6 +119,10 @@ class SoundEngine {
       case 'error':
         this.tone(196, 185, 0.22, 'square', 0.035);
         return this.tone(147, 139, 0.3, 'square', 0.035, 0.16);
+      case 'talk':
+        this.tone(587, 587, 0.5, 'sine', 0.05);
+        this.tone(880, 880, 0.7, 'sine', 0.04, 0.09);
+        return this.tone(1760, 1760, 0.5, 'sine', 0.012, 0.09);
       case 'sent':
         this.tone(523, 523, 0.3, 'triangle', 0.08);
         return this.tone(784, 784, 0.5, 'triangle', 0.08, 0.14);

@@ -9,7 +9,7 @@ Status: ✅ done · 🟡 in progress or needs input · ⬜ not started
 
 ## Phase 1 — World foundation ✅
 - ✅ Canvas, lights, fog; grid shader, line work, instanced cube field, particle shader, energy core
-- ✅ CameraRig: 9 stations, eased travel, snapping, arcs, fog colour per station
+- ✅ CameraRig: 10 stations (open sky at the end), eased travel, snapping, arcs, fog colour per station
 - ✅ Wheel / drag / touch / keyboard navigation; Zustand store + rig
 
 ## Phase 2 — HTML layer ✅
@@ -20,6 +20,8 @@ Status: ✅ done · 🟡 in progress or needs input · ⬜ not started
 - ✅ InteractiveObject (hover, focus, select, camera framing) + detail panel
 - ✅ Expertise, AI core, constructions, method gates, product lab, constellation, monoliths, portal
 - ✅ Lazy mounting per station
+- ✅ W-01 guide robot: speech bubble, voice (speechSynthesis), tips, guided tour
+- ⬜ Pick and test voices per browser; French lines if the site goes bilingual
 - ⬜ Tune light levels on real GPUs (`scene/utils/lights.ts`)
 
 ## Phase 4 — Contact 🟡

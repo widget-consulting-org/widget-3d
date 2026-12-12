@@ -3,7 +3,9 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
 import * as THREE from 'three';
-import { LAST_ENV, SKY_ENV } from '@/content';
+import { findItem, GUIDE, LAST_ENV, SKY_ENV } from '@/content';
+import { say } from '@/guide/speech';
+import { BOT_ID, tourStep } from '@/input/actions';
 import { sound } from '@/lib/audio';
 import { clamp, smooth } from '@/lib/math';
 import { rig } from '@/store/rig';
@@ -19,7 +21,8 @@ const v = {
   look: new THREE.Vector3(),
   fp: new THREE.Vector3(),
   fl: new THREE.Vector3(),
-  sm: { x: 0, y: 0 },
+  fpT: new THREE.Vector3(),
+  flT: new THREE.Vector3(),
   yaw: 0,
   pitch: 0,
   hudT: 0,
@@ -43,10 +46,15 @@ export function CameraRig() {
   }, [get, portrait]);
 
   useEffect(() => {
+    useUniverse.setState({ sheet });
+  }, [sheet]);
+
+  useEffect(() => {
     registry.setPicker(() => {
+      v.ray.setFromCamera(v.ndc.set(rig.ptr.x, rig.ptr.y), get().camera);
+      if (registry.botHit && v.ray.intersectObject(registry.botHit, false).length) return BOT_ID;
       const hits = registry.hitsOf(useUniverse.getState().env);
       if (!hits.length) return null;
-      v.ray.setFromCamera(v.ndc.set(rig.ptr.x, rig.ptr.y), get().camera);
       const x = v.ray.intersectObjects(hits, false);
       return x.length ? (x[0].object.userData.id as string) : null;
     });
@@ -69,6 +77,7 @@ export function CameraRig() {
     const e = Math.round(P);
     if (e !== st.env) {
       sound.sfx('env', e);
+      rig.envSay = now + 500;
       useUniverse.setState({ env: e, kbId: null, hover: null });
     }
     for (let i = 1; i <= LAST_ENV; i++) if (P > i - 1.15) markBuilt(i);
@@ -92,13 +101,22 @@ export function CameraRig() {
     const selected = registry.get(st.sel);
     if (selected) {
       const b = selected.base;
-      const r = Math.max(3.6, selected.r);
+      const r = Math.max(3.6, selected.r * selected.k);
       if (sheet) {
-        v.fp.set(b.x, b.y - r * 0.4, b.z + r * 5.2);
-        v.fl.set(b.x, b.y - r * 1.3, b.z);
+        v.fpT.set(b.x, b.y - r * 0.4, b.z + r * 5.2);
+        v.flT.set(b.x, b.y - r * 1.3, b.z);
       } else {
-        v.fp.set(b.x + r * 0.6, b.y + r * 0.2, b.z + r * 3.6);
-        v.fl.set(b.x + r * 1.15, b.y, b.z);
+        v.fpT.set(b.x + r * 0.6, b.y + r * 0.2, b.z + r * 3.6);
+        v.flT.set(b.x + r * 1.15, b.y, b.z);
+      }
+      // glide from one object to the next instead of cutting
+      if (rig.f < 0.02 || rig.reduce) {
+        v.fp.copy(v.fpT);
+        v.fl.copy(v.flT);
+      } else {
+        const g = Math.min(1, dt * 1.7);
+        v.fp.lerp(v.fpT, g);
+        v.fl.lerp(v.flT, g);
       }
     }
     const focusOn = selected ? 1 : 0;
@@ -110,20 +128,20 @@ export function CameraRig() {
     // pointer parallax + drag look
     const k = Math.min(1, dt * 5);
     const par = rig.reduce ? 0 : 1 - fe * 0.7;
-    v.sm.x += (rig.ptr.x - v.sm.x) * k;
-    v.sm.y += (rig.ptr.y - v.sm.y) * k;
+    rig.sm.x += (rig.ptr.x - rig.sm.x) * k;
+    rig.sm.y += (rig.ptr.y - rig.sm.y) * k;
     if (!rig.down) {
       rig.yawT *= Math.pow(0.08, dt);
       rig.pitchT *= Math.pow(0.08, dt);
     }
     v.yaw += (rig.yawT - v.yaw) * k;
     v.pitch += (rig.pitchT - v.pitch) * k;
-    pos.x += v.sm.x * 1.6 * par;
-    pos.y += v.sm.y * 1.0 * par;
+    pos.x += rig.sm.x * 1.6 * par;
+    pos.y += rig.sm.y * 1.0 * par;
     cam.position.copy(pos);
     cam.lookAt(look);
-    cam.rotateY(-v.sm.x * 0.04 * par + v.yaw);
-    cam.rotateX(v.sm.y * 0.03 * par + v.pitch);
+    cam.rotateY(-rig.sm.x * 0.04 * par + v.yaw);
+    cam.rotateX(rig.sm.y * 0.03 * par + v.pitch);
     cam.updateMatrixWorld();
     CAM_POS.value.copy(pos);
 
@@ -136,8 +154,31 @@ export function CameraRig() {
           state.gl.domElement.style.cursor = id ? 'pointer' : 'grab';
           if (id) sound.sfx('hover');
           useUniverse.setState({ hover: id });
+          if (id && id !== BOT_ID && now - rig.lastSay > 1500) {
+            const it = findItem(id);
+            if (it) say(GUIDE.hover(it.title), true);
+          }
         }
       }
+    }
+
+    // W-01 announces the zone once travel has settled, then (on tour) steps through it
+    if (rig.envSay && now > rig.envSay && Math.abs(rig.target - rig.p) < 0.3 && !st.sel) {
+      rig.envSay = 0;
+      const line = GUIDE.envLines[st.env];
+      say(line);
+      rig.tourIdx = -1;
+      rig.tourWait = 0;
+      rig.tourNeed = 2.2 + line.length * 0.065;
+    }
+    if (st.tour) {
+      if (Math.abs(rig.target - rig.p) < 0.05 && !rig.envSay) {
+        rig.tourWait += dt;
+        if (rig.tourWait > rig.tourNeed) {
+          rig.tourWait = 0;
+          tourStep(now);
+        }
+      } else rig.tourWait = 0;
     }
 
     sound.wind(Math.abs(rig.target - rig.p) + Math.abs(focusOn - rig.f) * 0.5);

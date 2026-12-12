@@ -16,3 +16,9 @@ export const Speaker = ({ color }: { color: string }) => (
     <path d="M11.5 5.5a3.5 3.5 0 010 5" />
   </svg>
 );
+
+export const TourArrow = () => (
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M2 7h9M7.5 3.5L11 7l-3.5 3.5" />
+  </svg>
+);

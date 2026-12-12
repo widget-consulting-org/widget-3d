@@ -10,6 +10,7 @@ import { DetailPanel } from './DetailPanel';
 import { EnvCaption } from './EnvCaption';
 import { Header } from './Header';
 import { Hero } from './Hero';
+import { GuideBubble } from './GuideBubble';
 import { HoverLabel } from './HoverLabel';
 import { HUD } from './HUD';
 import { NoWebGL } from './NoWebGL';
@@ -44,6 +45,7 @@ export function Universe() {
       <DetailPanel />
       <ContactPanel />
       <SkyPanel />
+      <GuideBubble />
       <HoverLabel />
       <HUD />
     </main>

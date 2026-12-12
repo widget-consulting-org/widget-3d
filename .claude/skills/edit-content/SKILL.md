@@ -18,6 +18,7 @@ All copy is typed data in `src/content/`. Never put copy in scene or UI componen
 | Edulink (06) | `product.ts` |
 | Tech clusters (07) | `stack.ts` |
 | Principles (08) | `principles.ts` |
+| W-01 guide lines (greeting, station lines, tips, tour, form messages) | `guide.ts` (keep `envLines`/`zoneNames` at 10 entries) |
 | Contact email / LinkedIn | env vars `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL` |
 
 Rules:

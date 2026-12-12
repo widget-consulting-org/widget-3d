@@ -28,6 +28,9 @@ export interface InteractiveProps {
 
 const tmp = new THREE.Vector3();
 
+/** Objects are drawn larger than modelled; constructions a little less (they are big already). */
+const scaleFor = (env: number) => (env === 3 ? 1.15 : 1.3);
+
 /** Wraps any visual so it can be hovered, focused, selected and framed by the camera. */
 export function InteractiveObject({ item, position, rotation, r, material, flat, still, children }: InteractiveProps) {
   const group = useRef<THREE.Group>(null);
@@ -40,13 +43,14 @@ export function InteractiveObject({ item, position, rotation, r, material, flat,
   }, [material]);
   const [x, y, z] = position;
   const base = useMemo(() => new THREE.Vector3(x, y, z), [x, y, z]);
+  const k = scaleFor(item.env);
 
   useLayoutEffect(() => {
     if (!group.current || !hit.current) return;
     hit.current.userData.id = item.id;
-    registry.add({ id: item.id, env: item.env, group: group.current, hit: hit.current, base, r });
+    registry.add({ id: item.id, env: item.env, group: group.current, hit: hit.current, base, r, k });
     return () => registry.remove(item.id);
-  }, [item.id, item.env, base, r]);
+  }, [item.id, item.env, base, r, k]);
 
   useFrame((state, delta) => {
     const g = group.current;
@@ -64,7 +68,7 @@ export function InteractiveObject({ item, position, rotation, r, material, flat,
     a.px += ((rig.touch || sel ? 0 : Math.max(0, 1 - dd / 0.55)) - a.px) * hk;
 
     const m = rig.reduce ? 0 : 1;
-    g.scale.setScalar(1 + a.h * 0.16 + a.px * 0.07);
+    g.scale.setScalar((1 + a.h * 0.16 + a.px * 0.07) * k);
     if (mat.current) mat.current.emissiveIntensity = 0.05 + a.h * 0.2 + a.px * 0.08;
     if (!still) g.rotation.y += dt * (0.25 + a.h * 1.3) * m + dt * a.h * (1 - m) * 0.6;
     if (!flat) g.rotation.x += dt * 0.1 * m;
@@ -72,7 +76,7 @@ export function InteractiveObject({ item, position, rotation, r, material, flat,
   });
 
   return (
-    <group ref={group} position={position} rotation={rotation}>
+    <group ref={group} position={position} rotation={rotation} scale={k}>
       {children}
       <mesh ref={hit}>
         <sphereGeometry args={[r, 10, 8]} />

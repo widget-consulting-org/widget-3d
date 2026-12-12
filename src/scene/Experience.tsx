@@ -7,7 +7,10 @@ import { isLite, prefersReducedMotion } from '@/lib/device';
 import { sound } from '@/lib/audio';
 import { rig } from '@/store/rig';
 import { useUniverse } from '@/store/useUniverse';
+import { GUIDE } from '@/content';
+import { clearSpeech, say } from '@/guide/speech';
 import { CameraRig } from './CameraRig';
+import { GuideBot } from './GuideBot';
 import { Environments } from './environments';
 import { C } from './utils/colors';
 import { CubeField } from './world/CubeField';
@@ -31,7 +34,10 @@ export default function Experience() {
 
   useEffect(() => {
     rig.ready = true;
+    const hello = setTimeout(() => say(GUIDE.hello), 1200);
     return () => {
+      clearTimeout(hello);
+      clearSpeech();
       rig.ready = false;
       sound.dispose();
     };
@@ -59,6 +65,7 @@ export default function Experience() {
       <SkyLighting />
 
       <CameraRig />
+      <GuideBot />
       <DigitalGrid />
       <LineWork />
       <CubeField />

@@ -1,8 +1,9 @@
 # Widget Consulting — Digital universe
 
-An immersive 3D website. You fly a camera through nine stations
-(Entrance → Expertise → Intelligence → Work → Method → Product → Stack → Principles → Contact).
-Each station holds objects you can select to read about them.
+An immersive 3D website. You fly a camera through ten stations
+(Entrance → Expertise → Intelligence → Work → Method → Product → Stack → Principles → Contact → Open sky).
+Each station holds objects you can select to read about them. W-01, an AI guide robot, flies beside you,
+talks (speech bubble and voice) and can run a guided tour of every station.
 
 ## Stack
 | Concern | Choice |
@@ -31,7 +32,8 @@ npm run dev                  # http://localhost:3000
 
 ## Controls
 Wheel, drag or swipe to travel · arrow keys ↑/↓ move between stations, ←/→ focus objects ·
-Enter selects · Escape returns · the nav bar jumps directly.
+Enter selects · Escape returns · the nav bar jumps directly · GUIDED TOUR (or Enter at the entrance)
+starts the tour; any wheel or swipe stops it · tap W-01 for tips.
 
 ## Project structure
 ```
@@ -42,14 +44,16 @@ app/
 src/
   content/              ALL copy, typed (one file per station + environments.ts)
   store/                useUniverse (Zustand, UI) · rig (mutable per-frame state)
-  input/                actions (go/select/back) · useNavigation (wheel/drag/keys)
+  guide/                W-01 speech: bubble text, voice, talk sfx
+  input/                actions (go/select/back, guided tour) · useNavigation (wheel/drag/keys)
   lib/                  audio engine · contact schema · rate limit · device checks · math
   scene/
     Experience.tsx      <Canvas>, lights, fog, adaptive dpr
     CameraRig.tsx       flight path, focus on selection, parallax, hover raycast, HUD
     registry.ts         selectable objects + picker
     world/              grid, line work, cube field, particles, energy core
-    environments/       the 8 stations + LazyEnv
+    GuideBot.tsx        W-01, the guide robot
+    environments/       the 9 environment stations (incl. open sky) + LazyEnv
     objects/            InteractiveObject, FacetedObject, glow/segment primitives
     shaders/            GLSL
     utils/              stations, clearance, world generation, lights, colours

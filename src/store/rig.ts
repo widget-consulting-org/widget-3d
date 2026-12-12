@@ -33,6 +33,20 @@ export const rig = {
   yawT: 0,
   pitchT: 0,
   coreSpin: 0,
+  /** Smoothed pointer (CameraRig), also used by the guide to look where you look. */
+  sm: { x: 0, y: 0 },
+  /* --- W-01 guide --- */
+  /** Seconds of "talking" animation left. */
+  talkT: 0,
+  /** Head spin after a tap (radians, decays). */
+  botSpin: 0,
+  lastSay: 0,
+  /** Time (ms) after which the new environment's line is spoken; 0 = nothing pending. */
+  envSay: 0,
+  /** Guided tour: object index presented in the current zone, seconds waited, seconds needed. */
+  tourIdx: -1,
+  tourWait: 0,
+  tourNeed: 2.5,
   wheelAcc: 0,
   wheelLock: 0,
   reduce: false,

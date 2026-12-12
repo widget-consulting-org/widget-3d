@@ -15,6 +15,13 @@ interface UniverseState {
   /** Environments whose 3D content has been mounted (mounted lazily, then kept). */
   built: boolean[];
   sound: boolean;
+  /** Narrow layout (≤ 900px): panels are bottom sheets. */
+  sheet: boolean;
+  /** W-01 speech bubble. */
+  botText: string;
+  botOn: boolean;
+  /** Guided tour running. */
+  tour: boolean;
   /** WebGL support has been checked (client only). */
   glChecked: boolean;
   noGL: boolean;
@@ -28,6 +35,10 @@ export const useUniverse = create<UniverseState>(() => ({
   kbId: null,
   built: Array.from({ length: ENV_COUNT }, (_, i) => i === 0),
   sound: true,
+  sheet: false,
+  botText: '',
+  botOn: false,
+  tour: false,
   glChecked: false,
   noGL: false,
   hud: { x: '0.0', y: '1.5', z: '40.0', pct: 0 },

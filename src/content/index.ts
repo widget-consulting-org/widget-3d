@@ -10,6 +10,7 @@ import { work } from './work';
 export * from './types';
 export { CONTACT_ENV, ENVIRONMENTS, ENV_COUNT, LAST_ENV, SKY_ENV } from './environments';
 export { SITE } from './site';
+export { GUIDE } from './guide';
 
 export const CONTENT: Partial<Record<EnvId, ContentItem[]>> = {
   1: expertise,
