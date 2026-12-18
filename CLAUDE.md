@@ -36,7 +36,7 @@ W-01, the AI guide robot (`scene/GuideBot.tsx`), flies beside the camera, speaks
 
 ## Placeholders still to fill before launch
 Edulink status (`product.ts`), company and host details in `legal.ts` (then a lawyer's review),
-`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL`, Resend env vars (see `.env.example`).
+`NEXT_PUBLIC_SITE_URL` (sitemap, robots, share image URLs), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL`, Resend env vars (see `.env.example`).
 
 ## Toolchain notes
 - **TypeScript 7 runs beside the TS 6 API.** `typescript` in package.json is an alias to `@typescript/typescript6`

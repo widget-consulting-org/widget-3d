@@ -38,12 +38,13 @@ Status: ✅ done · 🟡 in progress or needs input · ⬜ not started
 ## Phase 6 — Performance and accessibility 🟡
 - ✅ Lite mode, adaptive dpr, reduced motion, no-WebGL fallback, context-loss handling
 - ⬜ Lighthouse CI (LCP < 2.5 s, CLS < 0.1) and measured fps on a mid-range phone
-- ⬜ Open Graph image (`app/opengraph-image.tsx`)
+- ✅ Open Graph image (`app/opengraph-image.tsx`)
 
 ## Phase 7 — Content and launch 🟡
 - ✅ Replace the 3 sample case studies with real ones (`src/content/work.ts`)
 - 🟡 Edulink status and launch details (`src/content/product.ts`)
-- ⬜ Analytics (Plausible), domain, sitemap/robots
+- ✅ Sitemap and robots
+- ⬜ Analytics (Plausible), domain
 
 ## Phase 8 — Classic home page ✅
 - ✅ `/` = classic scrolling page with the 3D entrance as its hero; full universe moved to `/explore`

@@ -7,7 +7,7 @@ const sans = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE.url),
   title: `${SITE.name} — Digital universe`,
   description: SITE.description,
   openGraph: { title: SITE.name, description: SITE.description, type: 'website' },

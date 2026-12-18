@@ -33,9 +33,9 @@ Priority: **P0** before launch · **P1** soon after launch · **P2** later.
 - [ ] Cookie banner only if analytics sets cookies (Plausible does not → no banner needed).
 
 ## P0 — Search and sharing
-- [ ] `app/sitemap.ts` and `app/robots.ts` (copy from `../Widget/app/`).
-- [ ] `app/opengraph-image.tsx`: a branded 1200×630 preview for LinkedIn / WhatsApp shares.
-- [ ] Set `NEXT_PUBLIC_SITE_URL` in production (`metadataBase` falls back to localhost).
+- [x] `app/sitemap.ts` and `app/robots.ts`.
+- [x] `app/opengraph-image.tsx` (and `twitter-image.tsx`): branded 1200×630 share preview.
+- [ ] Set `NEXT_PUBLIC_SITE_URL` in production: without it the sitemap, robots and share image point to localhost.
 - [ ] Better `<title>`: "Widget Consulting — Digital universe" says nothing about the services. Put the trade and the city in it.
 - [ ] JSON-LD `Organization` (name, logo, URL, email, address, LinkedIn).
 - [ ] Canonical URL, and `hreflang` once there are several languages.

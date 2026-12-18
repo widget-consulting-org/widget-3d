@@ -94,3 +94,13 @@ test('legal notice and privacy policy are linked from the footer and the form', 
   await page.locator('#contact').getByRole('link', { name: 'Privacy policy' }).click();
   await expect(page).toHaveURL(/\/privacy$/);
 });
+
+test('robots, sitemap and share image are served', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(await robots.text()).toContain('Sitemap:');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const path of ['/explore', '/legal', '/privacy']) expect(sitemap).toContain(`${path}</loc>`);
+  const og = await request.get('/opengraph-image');
+  expect(og.status()).toBe(200);
+  expect(og.headers()['content-type']).toBe('image/png');
+});
