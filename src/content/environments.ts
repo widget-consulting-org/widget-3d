@@ -5,7 +5,7 @@ export const ENVIRONMENTS: EnvMeta[] = [
   { id: 0, nav: 'WIDGET', kicker: '01 / ENTRANCE', title: 'WE ENGINEER WHAT COMES NEXT.', hint: '', accent: 'orange' },
   { id: 1, nav: 'EXPERTISE', kicker: '02 / ENGINEERING UNIVERSE', title: 'Six capabilities, one engineering practice.', hint: 'Select an object to travel to it.', accent: 'orange' },
   { id: 2, nav: 'INTELLIGENCE', kicker: '03 / AI INTELLIGENCE CORE', title: 'Intelligence, wired into the product.', hint: 'Drag to turn the core. Select a data node to inspect it.', accent: 'cyan' },
-  { id: 3, nav: 'WORK', kicker: '04 / DIGITAL CONSTRUCTIONS', title: 'Structures we build.', hint: 'Sample projects only: editable placeholders until real work is supplied.', accent: 'orange' },
+  { id: 3, nav: 'WORK', kicker: '04 / DIGITAL CONSTRUCTIONS', title: 'Structures we build.', hint: 'Three real projects. Select one to see how it was built.', accent: 'orange' },
   { id: 4, nav: 'METHOD', kicker: '05 / DELIVERY METHOD', title: 'Five gates from idea to release.', hint: 'Each marker is a stage. Keep travelling to fly through the gates.', accent: 'orange' },
   { id: 5, nav: 'PRODUCT', kicker: '06 / PRODUCT LAB', title: 'Edulink, built in-house.', hint: 'Our own multi-tenant platform for educational management.', accent: 'cyan' },
   { id: 6, nav: 'STACK', kicker: '07 / TECHNOLOGY CONSTELLATION', title: 'The stack, mapped.', hint: 'Five clusters of tools we build with. Select one to see what is in it.', accent: 'cyan' },

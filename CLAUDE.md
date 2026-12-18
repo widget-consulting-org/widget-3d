@@ -1,4 +1,8 @@
-# widget-3d — Widget Consulting immersive site
+# widget-3d — Widget Consulting site
+
+Two routes. `/` is the classic company page (`src/ui/home/`): sections rendered on the server from `src/content/`,
+under a hero that shows the 3D entrance (`<Experience hero />`: pointer parallax only, no speech, no wheel/touch capture,
+paused when scrolled away). `/explore` is the full 3D universe described below.
 
 Next.js 16 (App Router) + React 19.3 + React Three Fiber 9 + three r187 + Zustand 5 + Zod 4. TypeScript 7 (strict), ESLint 10.
 A camera flies down a corridor through 10 stations (EnvId 0–9; 8 = contact, 9 = open sky); each station is an "environment".
@@ -14,7 +18,8 @@ W-01, the AI guide robot (`scene/GuideBot.tsx`), flies beside the camera, speaks
 - `npm run screenshot -- <outDir>` — screenshots of the 3D scene; needs a running server
 
 ## Architecture rules
-- **Content** lives only in `src/content/*.ts` (W-01's lines are in `guide.ts`). Scene and UI code never hard-code copy.
+- **Content** lives only in `src/content/*.ts` (W-01's lines in `guide.ts`, home page words in `home.ts`, contact form in
+  `contact.ts`). Scene and UI code never hard-code copy. Station items feed both the 3D universe and the home sections.
 - **Two kinds of state.** `src/store/rig.ts` = mutable per-frame data (camera progress, pointer, drag), read in `useFrame`.
   `src/store/useUniverse.ts` = Zustand state the HTML overlay shows (env, sel, hover, kbId, hud, sound).
   Never call `setState` every frame: throttle it (see the HUD in CameraRig) or set only on change.

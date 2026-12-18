@@ -15,7 +15,7 @@ export const work = defineItems(3, 'w', [
     'GEM ERP — electric motorcycle assembly',
     'ERP and CRM for a company that imports parts, assembles electric motorcycles and sells them.',
     'The company has to follow every part from import to invoice and know what each finished motorcycle really cost and earned.',
-    'A multi-company ERP and CRM: purchasing and imports, stock with serial numbers, bills of materials and assembly orders, sales, invoicing, cheques and drafts, finance and dashboards. GEM is the first client, never hard-coded.',
+    'A multi-company ERP and CRM: purchasing and imports, stock with serial numbers, bills of materials and assembly orders, sales, invoicing, cheques and drafts, finance and dashboards. Built generic, so other companies can run it too.',
     'Turborepo monorepo: NestJS API, Next.js web app, Electron desktop shell for local printing, shared database, types, validation and UI packages',
     'TypeScript, NestJS, Next.js, React, Electron, Prisma, PostgreSQL',
     'Modules M00 to M22 delivered: the full cycle from goods receipt to printed invoice and profit and loss.',

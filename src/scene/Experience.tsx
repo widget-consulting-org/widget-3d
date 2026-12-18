@@ -20,10 +20,22 @@ import { LineWork } from './world/LineWork';
 import { ParticleField } from './world/ParticleField';
 import { SkyLighting } from './world/SkyLighting';
 
-/** The WebGL scene. Loaded client-side only (see Universe.tsx). */
-export default function Experience() {
+interface Props {
+  /** Home page hero: entrance only, no greeting, no input of its own (the page keeps scrolling). */
+  hero?: boolean;
+  /** Stop rendering (hero scrolled out of view). */
+  paused?: boolean;
+}
+
+/** The WebGL scene. Loaded client-side only (see Universe.tsx and home/HeroScene.tsx). */
+export default function Experience({ hero = false, paused = false }: Props) {
   // Decide quality once, before the first render of the scene.
   const [lite] = useState(() => {
+    if (hero) {
+      // Coming back from /explore: start again at the entrance.
+      rig.target = rig.p = rig.f = 0;
+      rig.ptr.x = rig.ptr.y = 0;
+    }
     rig.lite = isLite();
     rig.reduce = prefersReducedMotion();
     sound.reduce = rig.reduce;
@@ -34,19 +46,21 @@ export default function Experience() {
 
   useEffect(() => {
     rig.ready = true;
-    const hello = setTimeout(() => say(GUIDE.hello), 1200);
+    if (hero) useUniverse.setState({ env: 0, sel: null, hover: null, kbId: null, tour: false });
+    const hello = hero ? undefined : setTimeout(() => say(GUIDE.hello), 1200);
     return () => {
       clearTimeout(hello);
       clearSpeech();
       rig.ready = false;
       sound.dispose();
     };
-  }, []);
+  }, [hero]);
 
   return (
     <Canvas
       aria-hidden="true"
-      className="universe-canvas"
+      className={hero ? 'hero-canvas' : 'universe-canvas'}
+      frameloop={paused ? 'never' : 'always'}
       dpr={dpr}
       camera={{ fov: 58, near: 0.1, far: 1600, position: [0, 1.5, 40] }}
       gl={{ antialias: !lite, powerPreference: 'high-performance' }}

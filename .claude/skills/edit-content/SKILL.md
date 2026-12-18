@@ -10,6 +10,8 @@ All copy is typed data in `src/content/`. Never put copy in scene or UI componen
 | What | File |
 |---|---|
 | Station captions, nav labels, hero headline | `environments.ts` |
+| Home page (`/`): hero, nav, about, section headings, footer | `home.ts` |
+| Contact form labels and messages | `contact.ts` (field errors: `src/lib/contact-schema.ts`) |
 | Tagline, site name, meta description | `site.ts` |
 | Capabilities (02) | `expertise.ts` |
 | AI data nodes (03) | `ai.ts` |
@@ -22,6 +24,7 @@ All copy is typed data in `src/content/`. Never put copy in scene or UI componen
 | Contact email / LinkedIn | env vars `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL` |
 
 Rules:
+- Station items (`expertise.ts` … `principles.ts`) show in BOTH the 3D universe and the home page sections.
 - The NUMBER of items in an environment is tied to its 3D layout (positions arrays in the matching
   `src/scene/environments/*.tsx`). Changing a count means adding/removing positions there too.
 - Never invent clients, results, testimonials or metrics. Unknown facts stay as `[BRACKETED PLACEHOLDERS]`.

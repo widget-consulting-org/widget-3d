@@ -1,11 +1,5 @@
-import { TextContent } from '@/ui/TextContent';
-import { Universe } from '@/ui/Universe';
+import { Home } from '@/ui/home/Home';
 
-export default function Home() {
-  return (
-    <>
-      <Universe />
-      <TextContent />
-    </>
-  );
+export default function Page() {
+  return <Home />;
 }

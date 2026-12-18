@@ -20,12 +20,12 @@ Priority: **P0** before launch · **P1** soon after launch · **P2** later.
 - [ ] Send a real test message from production and check that it arrives.
 - [ ] Add phone / WhatsApp (current site: `+216 52 249 049`) and a "Subject" choice (quote, demo, partnership) like the current form.
 - [ ] Show the expected reply time ("We reply within one business day").
-- [ ] Move the hard-coded form messages in `src/ui/ContactPanel.tsx` (e.g. "Not sent. Fix the fields above…") into `src/content/`.
+- [x] Move the hard-coded form messages into `src/content/contact.ts`.
 
 ## P0 — Legal
 - [ ] **Legal notice page** (`/legal`): company name, legal form, registration number (RNE / matricule fiscal), address, publisher, host.
 - [ ] **Privacy policy page** (`/privacy`): what the contact form collects, why, how long it is kept, who receives it (Resend), how to ask for deletion. Needed for EU visitors (GDPR) and Tunisian law (loi 2004-63).
-- [ ] Links to both in a footer, visible even without WebGL.
+- [ ] Links to both in the home page footer (`src/ui/home/Home.tsx`).
 - [ ] Copyright line ("© 2026 Widget Consulting").
 - [ ] Cookie banner only if analytics sets cookies (Plausible does not → no banner needed).
 
@@ -57,7 +57,7 @@ Priority: **P0** before launch · **P1** soon after launch · **P2** later.
 - [ ] Loading state while the 3D chunk downloads.
 - [ ] Tune light levels on real GPUs (`scene/utils/lights.ts`).
 - [ ] Full keyboard and screen-reader pass (NVDA / VoiceOver) on the text layer and the contact form.
-- [ ] Make the "no 3D" version (text layer) a complete site by itself: about, work, contact, legal.
+- [x] Classic home page (`/`) with about, services, work, product, method, contact; 3D universe at `/explore`.
 
 ## P1 — Measurement
 - [ ] Analytics (Plausible): visits, stations reached, tour started, contact sent.

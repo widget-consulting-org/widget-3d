@@ -1,7 +1,7 @@
 /**
  * Visual check of the 3D scene in headless Chromium (SwiftShader WebGL).
  * Usage: npm run build && npm start, then: npm run screenshot -- [outDir] [baseUrl]
- * Prints console errors/warnings as JSON; writes s0/s2/s5/s8/s9/sel.png.
+ * Prints console errors/warnings as JSON; writes home/home-full (the classic page), then s0/s2/s5/s8/s9/sel.png.
  */
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -14,6 +14,10 @@ const errs = [];
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text()); });
 p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
 await p.goto(base + '/');
+await p.waitForTimeout(4000);
+await p.screenshot({ path: `${out}/home.png` });
+await p.screenshot({ path: `${out}/home-full.png`, fullPage: true });
+await p.goto(base + '/explore');
 await p.waitForTimeout(4000);
 await p.screenshot({ path: `${out}/s0.png` });
 for (const [name, nav] of [['s2', 'INTELLIGENCE'], ['s5', 'PRODUCT'], ['s8', 'CONTACT'], ['s9', 'SKY']]) {

@@ -45,6 +45,10 @@ Status: ✅ done · 🟡 in progress or needs input · ⬜ not started
 - 🟡 Edulink status and launch details (`src/content/product.ts`)
 - ⬜ Analytics (Plausible), domain, sitemap/robots
 
+## Phase 8 — Classic home page ✅
+- ✅ `/` = classic scrolling page with the 3D entrance as its hero; full universe moved to `/explore`
+- ✅ Shared contact form (copy in `src/content/contact.ts`)
+
 ## Later
 - CMS (Sanity / Payload) for case studies
 - FR / AR versions with next-intl (RTL for Arabic)

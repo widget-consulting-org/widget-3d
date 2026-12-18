@@ -39,7 +39,8 @@ starts the tour; any wheel or swipe stops it · tap W-01 for tips.
 ```
 app/
   layout.tsx            fonts (Space Grotesk, JetBrains Mono), metadata
-  page.tsx              <Universe/> + server-rendered text version
+  page.tsx              classic home page: 3D hero + sections (src/ui/home/)
+  explore/page.tsx      the full 3D universe: <Universe/> + server-rendered text version
   api/contact/route.ts  validation, honeypot, rate limit, Resend
 src/
   content/              ALL copy, typed (one file per station + environments.ts)
@@ -57,8 +58,9 @@ src/
     objects/            InteractiveObject, FacetedObject, glow/segment primitives
     shaders/            GLSL
     utils/              stations, clearance, world generation, lights, colours
-  ui/                   overlay: header, hero, captions, rail, panels, HUD, fallback
-  styles/               tokens.css, globals.css
+  ui/                   3D overlay: header, hero, captions, rail, panels, HUD, fallback · ContactForm (shared)
+  ui/home/              classic home page: Home (sections, header, footer) · HeroScene (3D hero)
+  styles/               tokens.css, globals.css, home.css
 tests/unit, tests/e2e   Vitest, Playwright
 scripts/screenshot.mjs  headless visual check
 .claude/skills/         Claude Code project skills (see below)
