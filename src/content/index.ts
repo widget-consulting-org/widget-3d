@@ -13,6 +13,7 @@ export { SITE } from './site';
 export { GUIDE } from './guide';
 export { HOME, type HomeSection } from './home';
 export { CONTACT_FORM } from './contact';
+export { LEGAL_LINKS, LEGAL_NOTICE, PRIVACY, type LegalBlock, type LegalPage } from './legal';
 
 export const CONTENT: Partial<Record<EnvId, ContentItem[]>> = {
   1: expertise,

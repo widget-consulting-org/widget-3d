@@ -80,3 +80,13 @@ html { scroll-padding-top: 72px; }
 @media (max-width: 860px) {
   .h-split, .h-case { grid-template-columns: 1fr; }
 }
+
+/* legal pages */
+.h-legal { padding: 136px 0 96px; }
+.h-legal .h-wrap > * { max-width: 760px; }
+.h-legal-date { margin: 16px 0 32px; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+.h-legal-block { padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--line); }
+.h-legal-h { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+.h-legal-block .u-fields { margin-top: 12px; }
+.h-footer-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.u-privacy { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }

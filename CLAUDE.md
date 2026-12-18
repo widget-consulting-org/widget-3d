@@ -35,7 +35,7 @@ W-01, the AI guide robot (`scene/GuideBot.tsx`), flies beside the camera, speaks
 - The HTML overlay must keep working without WebGL (`noGL` → `rig.ready === false` → `go()` switches env directly).
 
 ## Placeholders still to fill before launch
-Edulink status (`product.ts`),
+Edulink status (`product.ts`), company and host details in `legal.ts` (then a lawyer's review),
 `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL`, Resend env vars (see `.env.example`).
 
 ## Toolchain notes

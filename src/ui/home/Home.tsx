@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { HOME, itemsOf, SITE, type ContentItem, type HomeSection } from '@/content';
+import { HOME, itemsOf, type ContentItem, type HomeSection } from '@/content';
 import { ContactForm } from '../ContactForm';
 import { Arrow } from '../icons';
 import { HeroScene } from './HeroScene';
+import { SiteFooter, SiteHeader } from './SiteChrome';
 
 const S = HOME.sections;
 
@@ -10,7 +11,7 @@ const S = HOME.sections;
 export function Home() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader home />
       <main id="top">
         <Hero />
         <About />
@@ -41,41 +42,8 @@ export function Home() {
           </div>
         </Section>
       </main>
-      <SiteFooter />
+      <SiteFooter home />
     </>
-  );
-}
-
-function Logo() {
-  return (
-    <a href="#top" className="h-logo mono" aria-label={`${SITE.name}, back to top`}>
-      <span className="u-strong">WIDGET</span> <span className="u-clay">/</span> <span className="u-muted">CONSULTING</span>
-    </a>
-  );
-}
-
-function SiteHeader() {
-  return (
-    <header className="h-header">
-      <div className="h-wrap h-header-in mono">
-        <Logo />
-        <nav aria-label="Sections" className="h-nav">
-          {HOME.nav.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
-          ))}
-        </nav>
-        <div className="h-header-actions">
-          <Link href="/explore" className="h-btn h-btn-ghost h-hide-xs">
-            {HOME.explore}
-          </Link>
-          <a href={`#${S.contact.id}`} className="h-btn">
-            {HOME.navContact}
-          </a>
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -221,18 +189,5 @@ function Steps({ items }: { items: ContentItem[] }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="h-footer">
-      <div className="h-wrap h-footer-in mono">
-        <Logo />
-        <p className="u-muted">{SITE.tagline}</p>
-        <Link href="/explore">{HOME.explore}</Link>
-        <p className="u-muted">{HOME.footer.rights}</p>
-      </div>
-    </footer>
   );
 }

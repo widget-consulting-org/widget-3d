@@ -1,8 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
-import { CONTACT_FORM as T, GUIDE, SITE } from '@/content';
+import { CONTACT_FORM as T, GUIDE, PRIVACY, SITE } from '@/content';
 import { say } from '@/guide/speech';
 import { sound } from '@/lib/audio';
 import { validateContact, type ContactErrors } from '@/lib/contact-schema';
@@ -74,6 +75,9 @@ export function ContactForm({ guide = false }: { guide?: boolean }) {
         <button type="submit" className="u-submit mono" disabled={sending}>
           {sending ? T.sendingButton : T.submit}
         </button>
+        <p className="u-privacy">
+          {T.privacy} <Link href={PRIVACY.path}>{T.privacyLink}</Link>
+        </p>
         <p role="status" className="u-status" style={{ color: status.kind === 'ok' ? 'var(--cyan)' : 'var(--orange)' }}>
           {status.text}
         </p>

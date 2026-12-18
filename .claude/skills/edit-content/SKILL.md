@@ -11,6 +11,7 @@ All copy is typed data in `src/content/`. Never put copy in scene or UI componen
 |---|---|
 | Station captions, nav labels, hero headline | `environments.ts` |
 | Home page (`/`): hero, nav, about, section headings, footer | `home.ts` |
+| Legal notice and privacy policy (`/legal`, `/privacy`) | `legal.ts` — the privacy policy must match what the code does with data |
 | Contact form labels and messages | `contact.ts` (field errors: `src/lib/contact-schema.ts`) |
 | Tagline, site name, meta description | `site.ts` |
 | Capabilities (02) | `expertise.ts` |

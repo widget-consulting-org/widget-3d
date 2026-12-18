@@ -10,6 +10,8 @@ export const CONTACT_FORM = {
   sent: 'Message sent. We will reply by email.',
   serverError: (status: number) => `Not sent: the server answered ${status}. Try again or use the email link below.`,
   unreachable: 'Not sent: the server could not be reached. Try again or use the email link below.',
+  privacy: 'We only use your details to reply to you. Nothing is stored on this website.',
+  privacyLink: 'Privacy policy',
   linkedin: 'LINKEDIN',
   emailMissing: '[YOUR EMAIL]',
   linkedinMissing: '[YOUR LINKEDIN]',

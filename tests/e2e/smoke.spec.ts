@@ -81,3 +81,16 @@ test.describe('classic home page', () => {
     await expect(contact.getByText('Enter your name.')).toBeVisible();
   });
 });
+
+test('legal notice and privacy policy are linked from the footer and the form', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'LEGAL NOTICE' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Legal notice');
+  await expect(page.getByRole('heading', { level: 2, name: 'Hosting' })).toBeVisible();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'PRIVACY' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy policy');
+  await expect(page.getByText('This website sets no cookies')).toBeVisible();
+  await page.goto('/');
+  await page.locator('#contact').getByRole('link', { name: 'Privacy policy' }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+});

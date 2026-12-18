@@ -23,9 +23,12 @@ Priority: **P0** before launch · **P1** soon after launch · **P2** later.
 - [x] Move the hard-coded form messages into `src/content/contact.ts`.
 
 ## P0 — Legal
-- [ ] **Legal notice page** (`/legal`): company name, legal form, registration number (RNE / matricule fiscal), address, publisher, host.
-- [ ] **Privacy policy page** (`/privacy`): what the contact form collects, why, how long it is kept, who receives it (Resend), how to ask for deletion. Needed for EU visitors (GDPR) and Tunisian law (loi 2004-63).
-- [ ] Links to both in the home page footer (`src/ui/home/Home.tsx`).
+- [x] **Legal notice page** (`/legal`, text in `src/content/legal.ts`).
+- [ ] Fill its placeholders: legal form and capital, street address, RNE identifier, matricule fiscal, publication director, hosting provider.
+- [x] **Privacy policy page** (`/privacy`): matches the code (no cookies, no storage, Resend, IP in memory 10 min).
+- [ ] Fill its placeholders: email retention period, mailbox provider, host log retention, hosting country.
+- [ ] Have a lawyer review both pages (Tunisian law 2004-63; GDPR for EU visitors).
+- [x] Links to both in the footer, and to the privacy policy under the contact form.
 - [ ] Copyright line ("© 2026 Widget Consulting").
 - [ ] Cookie banner only if analytics sets cookies (Plausible does not → no banner needed).
 
