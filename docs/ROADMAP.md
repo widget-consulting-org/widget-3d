@@ -41,7 +41,7 @@ Status: ✅ done · 🟡 in progress or needs input · ⬜ not started
 - ⬜ Open Graph image (`app/opengraph-image.tsx`)
 
 ## Phase 7 — Content and launch 🟡
-- 🟡 Replace the 3 sample case studies with real ones (`src/content/work.ts`)
+- ✅ Replace the 3 sample case studies with real ones (`src/content/work.ts`)
 - 🟡 Edulink status and launch details (`src/content/product.ts`)
 - ⬜ Analytics (Plausible), domain, sitemap/robots
 

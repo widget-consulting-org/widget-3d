@@ -8,7 +8,7 @@ export const GUIDE = {
     'Back at the entrance. Ready for another run?',
     'The engineering universe. Six capabilities. Pick a shape and I will take you closer.',
     'This is the intelligence core. Drag to spin it, or pick a data node.',
-    'Digital constructions. These are sample projects for now.',
+    'Digital constructions. Three projects we built. Pick one to see how.',
     'Five gates, five stages. Keep going and we fly straight through.',
     'The product lab. This is Edulink, built in-house.',
     'The technology constellation. Each cluster is part of the stack.',

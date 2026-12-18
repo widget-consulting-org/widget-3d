@@ -22,7 +22,8 @@ describe('content', () => {
     expect(itemsOf(0)).toEqual([]);
   });
 
-  it('flags every work item as sample until real case studies exist', () => {
-    expect(itemsOf(3).every((i) => i.sample)).toBe(true);
+  it('has three real case studies, none flagged as sample', () => {
+    expect(itemsOf(3)).toHaveLength(3);
+    expect(itemsOf(3).some((i) => i.sample)).toBe(false);
   });
 });
